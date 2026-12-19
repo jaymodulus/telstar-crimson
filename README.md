@@ -29,9 +29,10 @@ Then open the URL Vite prints. `npm test` checks the engine against reference po
 
 ## Hosting
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`.
-Turn it on once: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-(Pages on a private repository needs a paid GitHub plan; a public repo is free.)
+Live at [quantumvedanta.com/telstar](https://quantumvedanta.com/telstar). Vercel builds every push to
+`main` with `BASE_PATH=/telstar/`, and the Quantum Vedanta hub proxies `/telstar/*` to this project
+(the rules are in `apps/home/vercel.json` in `jaymodulus/quantum-vedanta`). Any static host works:
+set `BASE_PATH` to the subpath the app will live under, then serve `dist/`.
 
 ## Time zone conventions
 
