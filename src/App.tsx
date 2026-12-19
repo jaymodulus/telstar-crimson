@@ -45,6 +45,11 @@ export function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
+          <a className="qv-home-link" href="https://quantumvedanta.com/" aria-label="Back to Quantum Vedanta homepage">
+            <span className="qv-arrow" aria-hidden="true">&larr;</span>
+            <span>Quantum V<span className="qv-mirror-e">e</span>danta</span>
+          </a>
+          <span className="brand-sep" aria-hidden="true">/</span>
           <span className="wordmark">TELSTAR <span className="crimson">CRIMSON</span></span>
           <span className="tagline">a chart workbench</span>
         </div>
