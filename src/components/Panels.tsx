@@ -435,6 +435,7 @@ export function SettingsPanel() {
       <div className="about framed">
         <span className="eyebrow">About</span>
         <p>Positions are computed by the Swiss Ephemeris (Astrodienst) running in your browser, accurate to well under an arc-second for 1800–2400. Cities come from GeoNames (CC BY 4.0). Charts are stored only in this browser. Export them to keep a backup.</p>
+        <p className="small dim">Free software under the GNU AGPL v3. <a className="link-btn" href="https://github.com/jaymodulus/telstar-crimson" target="_blank" rel="noreferrer">Source code on GitHub</a>.</p>
         <button className="link-btn" onClick={() => showLearn({ type: 'concept', key: 'evidence' })}>A note on evidence →</button>
       </div>
     </div>
