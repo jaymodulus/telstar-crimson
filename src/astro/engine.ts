@@ -39,11 +39,11 @@ export function computeChart(input: ChartInput, settings: Settings): ChartData {
   const jd = s.julday(u.year, u.month, u.day, u.hour + u.minute / 60 + (u.second + u.millisecond / 1000) / 3600);
   return computeAt(jd, input, settings, {
     utcISO: u.toISO() ?? '', localISO: t.local.toISO() ?? '',
-    offsetMinutes: t.offsetMinutes, zoneAbbr: t.zoneAbbr, timeWarnings: t.warnings,
+    offsetMinutes: t.offsetMinutes, zoneAbbr: t.zoneAbbr, timeWarnings: t.warnings, timeNotes: t.notes,
   });
 }
 
-type TimeMeta = Pick<ChartData, 'utcISO' | 'localISO' | 'offsetMinutes' | 'zoneAbbr' | 'timeWarnings'>;
+type TimeMeta = Pick<ChartData, 'utcISO' | 'localISO' | 'offsetMinutes' | 'zoneAbbr' | 'timeWarnings' | 'timeNotes'>;
 
 export function computeAt(jd: number, input: ChartInput, settings: Settings, meta: TimeMeta): ChartData {
   const s = need();

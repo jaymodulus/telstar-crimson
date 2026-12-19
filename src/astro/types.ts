@@ -56,6 +56,7 @@ export interface ChartData {
   offsetMinutes: number;   // minutes east of UTC actually used
   zoneAbbr: string;        // e.g. "EST"
   timeWarnings: string[];
+  timeNotes: string[];
   bodies: BodyPos[];       // planets + points + angles
   cusps: number[];         // 1..12 (index 0 unused)
   asc: number;

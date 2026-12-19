@@ -56,7 +56,7 @@ export function useRings(ready: boolean): RingInfo[] {
           const jd = julianFromUTC(moment.year, moment.month, moment.day, moment.hour + moment.minute / 60 + (moment.second + moment.millisecond / 1000) / 3600);
           const chart = computeAt(jd, input, settings, {
             utcISO: moment.toISO() ?? '', localISO: local.toISO() ?? '',
-            offsetMinutes: local.offset, zoneAbbr: local.toFormat('ZZZZ'), timeWarnings: [],
+            offsetMinutes: local.offset, zoneAbbr: local.toFormat('ZZZZ'), timeWarnings: [], timeNotes: [],
           });
           out.push({ source: src, label: 'Transits', chart });
         } else {

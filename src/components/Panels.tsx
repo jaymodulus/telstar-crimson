@@ -62,6 +62,7 @@ export function PositionsPanel({ rings }: { rings: RingInfo[] }) {
         <p className="mono dim small">{fmtDms(c.input.place.lat)} · {fmtDms(c.input.place.lon, 'E', 'W')} · UT {DateTime.fromISO(c.utcISO).toUTC().toFormat('HH:mm:ss')} · JD {c.jdUT.toFixed(5)}</p>
         <p className="dim small">{ZODIACS.find((z) => z.id === useApp.getState().settings.zodiac)?.name} · {hsName}{c.houseSystemFallback ? ' (falls back to Porphyry at this latitude)' : ''}</p>
         {c.timeWarnings.map((w) => <p key={w} className="warn small">{w}</p>)}
+        {c.timeNotes.map((w) => <p key={w} className="note">{w}</p>)}
       </div>
 
       <table className="pos-table">

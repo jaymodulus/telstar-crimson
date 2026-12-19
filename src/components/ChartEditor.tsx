@@ -83,6 +83,7 @@ export function ChartEditor() {
               <span className="mono">{resolved.zoneAbbr} · {fmtOffset(resolved.offsetMinutes)}</span>
               <span className="mono dim">= {resolved.utc.toFormat("yyyy-LL-dd HH:mm:ss")} UT</span>
               {resolved.warnings.map((w) => <p key={w} className="warn">{w}</p>)}
+              {resolved.notes.map((w) => <p key={w} className="note">{w}</p>)}
               <p className="dim small">East of Greenwich is +. (Astro Gold writes it the other way round: its "EST +5:00" is UTC−05:00 here.)</p>
             </div>
           )}

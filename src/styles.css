@@ -69,6 +69,7 @@ input[type='date'], input[type='time'], input[type='datetime-local'] { font-fami
 .dim { color: var(--ink-dim); }
 .small { font-size: 12px; }
 .warn { color: var(--rose); }
+.note { color: var(--ink-dim); font-size: 12px; font-style: italic; margin: 4px 0 0; }
 .grow { flex: 1; }
 .crimson { color: var(--crimson); }
 .eyebrow { font-family: var(--mono); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; }

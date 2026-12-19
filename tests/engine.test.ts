@@ -40,3 +40,20 @@ test('auto time zone resolves historical US Eastern standard time', async () => 
   assert.equal(c.offsetMinutes, -300);
   assert.equal(c.utcISO.slice(0, 16), '1962-01-15T14:30');
 });
+
+test('pre-standard-time births use the birthplace longitude, not the zone city', async () => {
+  await initEngine();
+  // Baltimore is ~10 minutes west of New York; tz data alone would give New York mean time.
+  const c = computeChart({ ...input, date: '1850-06-01', time: '12:00', tzMode: 'auto',
+    place: { name: 'Baltimore', lat: 39.29, lon: -76.6125, zone: 'America/New_York' } }, settings);
+  assert.ok(Math.abs(c.offsetMinutes - -306.45) < 0.01, `offset ${c.offsetMinutes}`);
+  assert.equal(c.zoneAbbr, 'LMT');
+  assert.equal(c.timeNotes.length, 1);
+});
+
+test('ordinary post-war chart carries no time notes or warnings', async () => {
+  await initEngine();
+  const c = computeChart({ ...input, date: '1962-01-15', time: '09:30', tzMode: 'auto',
+    place: { name: 'Baltimore', lat: 39.29, lon: -76.61, zone: 'America/New_York' } }, settings);
+  assert.deepEqual([c.timeWarnings, c.timeNotes], [[], []]);
+});
